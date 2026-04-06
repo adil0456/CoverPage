@@ -6,10 +6,31 @@
     <title>Adil's CoverPage Generator</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
-        body { font-family: 'Times New Roman', Times, serif; background: #dfe4ea; display: flex; flex-direction: column; align-items: center; padding: 40px; margin: 0; }
-        .controls { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); margin-bottom: 30px; width: 500px; font-family: sans-serif; }
+        body { font-family: 'Times New Roman', Times, serif; background: #dfe4ea; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; }
+        
+        /* Updated Controls: Changed fixed width to max-width */
+        .controls { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); 
+            margin-bottom: 30px; 
+            width: 100%; 
+            max-width: 500px; 
+            font-family: sans-serif; 
+            box-sizing: border-box;
+        }
+
         .controls h3 { margin-top: 0; color: #222; border-bottom: 3px solid #007bff; padding-bottom: 10px; }
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        /* Responsive Grid for mobile */
+        @media (max-width: 480px) {
+            .grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            body { padding: 10px; }
+        }
+
         input { width: 100%; padding: 12px; margin: 5px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 14px; }
         .full-width { grid-column: span 2; }
         label { font-size: 12px; font-weight: bold; color: #444; margin-top: 8px; display: block; text-transform: uppercase; }
@@ -17,30 +38,55 @@
         button:hover { background: #0056b3; }
         .download-btn { background: #28a745; margin-top: 10px; }
         
-        /* A4 Page Styling */
+        /* A4 Page Styling - Added transform for responsiveness */
         #cover-page { 
-            width: 794px; height: 1123px; 
-            background: white; padding: 60px 80px; box-sizing: border-box;
-            border: 15px double #000; position: relative; display: flex; flex-direction: column; align-items: center;
+            width: 794px; 
+            height: 1123px; 
+            background: white; 
+            padding: 60px 80px; 
+            box-sizing: border-box;
+            border: 15px double #000; 
+            position: relative; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            transform-origin: top center; /* Scale from top to keep layout centered */
         }
 
-        /* BIGGER LOGO */
+        /* Responsive Scaling: Shrinks the preview on smaller screens without breaking the high-res dimensions */
+        @media (max-width: 850px) {
+            #cover-page {
+                transform: scale(0.8);
+                margin-bottom: -200px; /* Offset the space lost by scaling */
+            }
+        }
+        @media (max-width: 650px) {
+            #cover-page {
+                transform: scale(0.6);
+                margin-bottom: -450px;
+            }
+        }
+        @media (max-width: 480px) {
+            #cover-page {
+                transform: scale(0.4);
+                margin-bottom: -650px;
+            }
+        }
+
         #logo-preview { 
-            max-width: 400px; /* Increased from 200px */
+            max-width: 400px; 
             max-height: 250px; 
             margin-top: 20px;
             margin-bottom: 50px; 
             object-fit: contain; 
         }
 
-        /* BIGGER TITLE */
         .assignment-title { 
             font-size: 26px; 
             font-weight: bold; 
             color: #000; 
             margin: 50px 0; 
             text-align: center; 
-            /* text-transform: uppercase; */
             line-height: 1.2;
             border-top: 2px solid #000;
             border-bottom: 2px solid #000;
@@ -48,22 +94,20 @@
             width: 90%;
         }
         
-        /* BIGGER STUDENT INFO */
-        .info-container { width: 100%; margin-top: 0px; padding-left: 40px; }
+        .info-container { width: 100%; margin-top: 40px; padding-left: 40px; }
         .info-group h4 { font-size: 26px; text-decoration: underline; margin-bottom: 25px; }
         .info-row { 
             display: flex; 
             margin-bottom: 18px; 
-            font-size: 24px; /* Increased from 18px */
+            font-size: 24px; 
             line-height: 1.4;
         }
         .label { width: 220px; font-weight: bold; }
         .val { flex: 1; border-bottom: 1px dashed #ccc; }
         
-        /* FOOTER DATE */
         .footer-date { 
             position: absolute; 
-            bottom: 50px; 
+            bottom: 60px; 
             font-size: 24px; 
             font-weight: bold; 
             text-align: center; 
@@ -75,8 +119,6 @@
 
     <div class="controls">
         <h3>Cover Page Settings</h3>
-        <!-- <label>Upload University Logo</label>
-        <input type="file" id="logoInput" accept="image/*" class="full-width"> -->
         
         <label>Assignment Topic</label>
         <input type="text" id="inTitle" placeholder="The Future of Computer Science" class="full-width">
@@ -104,7 +146,6 @@
 
         <div class="info-container">
             <div class="info-group">
-                <h4>Student Information</h4>
                 <div class="info-row"><span class="label">Name:</span> <span class="val" id="outName"></span></div>
                 <div class="info-row"><span class="label">Student ID:</span> <span class="val" id="outID"></span></div>
                 <div class="info-row"><span class="label">Faculty:</span> <span class="val" id="outFaculty"></span></div>
@@ -120,19 +161,6 @@
     </div>
 
     <script>
-        // Handle Logo Upload
-        // document.getElementById('logoInput').onchange = function (evt) {
-        //     var tgt = evt.target || window.event.srcElement,
-        //         files = tgt.files;
-        //     if (FileReader && files && files.length) {
-        //         var fr = new FileReader();
-        //         fr.onload = function () {
-        //             document.getElementById('logo-preview').src = fr.result;
-        //         }
-        //         fr.readAsDataURL(files[0]);
-        //     }
-        // }
-
         function updatePage() {
             document.getElementById('outTitle').innerText = document.getElementById('inTitle').value || "ASSIGNMENT TITLE";
             document.getElementById('outName').innerText = document.getElementById('inName').value || "_________________";
@@ -150,7 +178,7 @@
             updatePage();
             const cover = document.querySelector("#cover-page");
             html2canvas(cover, {
-                scale: 3, // Even higher quality for printing
+                scale: 3, 
                 useCORS: true,
                 allowTaint: true
             }).then(canvas => {
