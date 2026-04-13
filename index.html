@@ -8,7 +8,6 @@
     <style>
         body { font-family: 'Times New Roman', Times, serif; background: #dfe4ea; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; }
         
-        /* Updated Controls: Changed fixed width to max-width */
         .controls { 
             background: white; 
             padding: 25px; 
@@ -19,13 +18,11 @@
             max-width: 500px; 
             font-family: sans-serif; 
             box-sizing: border-box;
-            
         }
 
         .controls h3 { margin-top: 0; color: #222; border-bottom: 3px solid #007bff; padding-bottom: 10px; }
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         
-        /* Responsive Grid for mobile */
         @media (max-width: 480px) {
             .grid { grid-template-columns: 1fr; }
             .full-width { grid-column: span 1; }
@@ -39,7 +36,6 @@
         button:hover { background: #0056b3; }
         .download-btn { background: #28a745; margin-top: 10px; }
         
-        /* A4 Page Styling - Added transform for responsiveness */
         #cover-page { 
             width: 794px; 
             height: 1123px; 
@@ -51,27 +47,17 @@
             display: flex; 
             flex-direction: column; 
             align-items: center;
-            transform-origin: top center; /* Scale from top to keep layout centered */
+            transform-origin: top center; 
         }
 
-        /* Responsive Scaling: Shrinks the preview on smaller screens without breaking the high-res dimensions */
         @media (max-width: 850px) {
-            #cover-page {
-                transform: scale(0.8);
-                margin-bottom: -200px; /* Offset the space lost by scaling */
-            }
+            #cover-page { transform: scale(0.8); margin-bottom: -200px; }
         }
         @media (max-width: 650px) {
-            #cover-page {
-                transform: scale(0.6);
-                margin-bottom: -450px;
-            }
+            #cover-page { transform: scale(0.6); margin-bottom: -450px; }
         }
         @media (max-width: 480px) {
-            #cover-page {
-                transform: scale(0.4);
-                margin-bottom: -650px;
-            }
+            #cover-page { transform: scale(0.4); margin-bottom: -650px; }
         }
 
         #logo-preview { 
@@ -86,7 +72,7 @@
             font-size: 26px; 
             font-weight: bold; 
             color: #000; 
-            margin: 50px 0; 
+            margin: 40px 0; 
             text-align: center; 
             line-height: 1.2;
             border-top: 2px solid #000;
@@ -95,8 +81,7 @@
             width: 90%;
         }
         
-        .info-container { width: 100%; margin-top: 40px; padding-left: 40px; }
-        .info-group h4 { font-size: 26px; text-decoration: underline; margin-bottom: 25px; }
+        .info-container { width: 100%; margin-top: 20px; padding-left: 40px; }
         .info-row { 
             display: flex; 
             margin-bottom: 18px; 
@@ -125,8 +110,10 @@
         <input type="text" id="inTitle" placeholder="The Future of Computer Science" class="full-width">
         
         <div class="grid">
-            <div><label>Student Name</label><input type="text" id="inName"></div>
+            <div class="full-width"><label>Student Name</label><input type="text" id="inName"></div>
             <div><label>Student ID</label><input type="text" id="inID"></div>
+            <div><label>Course Title</label><input type="text" id="inCourseTitle" placeholder="Artificial Intelligence"></div>
+            <div><label>Course Code</label><input type="text" id="inCourseCode" placeholder="CSE-301"></div>
             <div><label>Faculty</label><input type="text" id="inFaculty"></div>
             <div><label>Department</label><input type="text" id="inDept"></div>
             <div><label>Batch</label><input type="text" id="inBatch"></div>
@@ -143,12 +130,14 @@
     <div id="cover-page">
         <img id="logo-preview" src="image.jpeg" alt="University Logo">
         
-        <div class="assignment-title" id="outTitle">ASSIGNMENT TITLE</div>
+        <div class="assignment-title" id="outTitle">ASSIGNMENT TOPIC</div>
 
         <div class="info-container">
             <div class="info-group">
-                <div class="info-row"><span class="label">Name:</span> <span class="val" id="outName"></span></div>
+                <div class="info-row"><span class="label">Student Name:</span> <span class="val" id="outName"></span></div>
                 <div class="info-row"><span class="label">Student ID:</span> <span class="val" id="outID"></span></div>
+                <div class="info-row"><span class="label">Course Title:</span> <span class="val" id="outCourseTitle"></span></div>
+                <div class="info-row"><span class="label">Course Code:</span> <span class="val" id="outCourseCode"></span></div>
                 <div class="info-row"><span class="label">Faculty:</span> <span class="val" id="outFaculty"></span></div>
                 <div class="info-row"><span class="label">Department:</span> <span class="val" id="outDept"></span></div>
                 <div class="info-row"><span class="label">Batch:</span> <span class="val" id="outBatch"></span></div>
@@ -163,9 +152,11 @@
 
     <script>
         function updatePage() {
-            document.getElementById('outTitle').innerText = document.getElementById('inTitle').value || "ASSIGNMENT TITLE";
+            document.getElementById('outTitle').innerText = document.getElementById('inTitle').value || "ASSIGNMENT TOPIC";
             document.getElementById('outName').innerText = document.getElementById('inName').value || "_________________";
             document.getElementById('outID').innerText = document.getElementById('inID').value || "_________________";
+            document.getElementById('outCourseTitle').innerText = document.getElementById('inCourseTitle').value || "_________________";
+            document.getElementById('outCourseCode').innerText = document.getElementById('inCourseCode').value || "_________________";
             document.getElementById('outFaculty').innerText = document.getElementById('inFaculty').value || "_________________";
             document.getElementById('outDept').innerText = document.getElementById('inDept').value || "_________________";
             document.getElementById('outBatch').innerText = document.getElementById('inBatch').value || "_________________";
